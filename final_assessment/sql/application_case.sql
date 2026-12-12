@@ -88,7 +88,7 @@ INSERT INTO recharge(card_id, operator_user_id, amount, method, txn_time)
 VALUES (1, 2, 50.00, '微信', NOW());
 INSERT INTO audit_log(user_name, action_type, target_type, target_id, detail)
 VALUES ('fin001','RECHARGE','recharge',LAST_INSERT_ID(),'为卡1充值50元');
--- 开始事务
+-- 提交事务
 COMMIT;
 -- 执行事务后查询
 SELECT card_id, balance FROM account WHERE card_id = 1;
